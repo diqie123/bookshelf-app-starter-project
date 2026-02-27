@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf App</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f6f8;
+        --surface: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --primary: #1f6feb;
+        --danger: #d1242f;
+        --radius: 10px;
+        --ring: 0 0 0 3px rgba(31, 111, 235, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, 'Noto Sans',
+          'Liberation Sans', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      header h1 {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 18px 16px;
+        font-size: 22px;
+        letter-spacing: -0.2px;
+      }
+
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 18px 16px 56px;
+        display: grid;
+        gap: 16px;
+      }
+
+      section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+
+      section h2 {
+        margin: 0 0 12px;
+        font-size: 16px;
+        letter-spacing: -0.2px;
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+      }
+
+      form > div {
+        display: grid;
+        gap: 6px;
+      }
+
+      label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      input[type='text'],
+      input[type='number'] {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        outline: none;
+      }
+
+      input[type='text']:focus,
+      input[type='number']:focus {
+        border-color: rgba(37, 99, 235, 0.7);
+        box-shadow: var(--ring);
+      }
+
+      input[type='checkbox'] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary);
+      }
+
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      button:hover {
+        border-color: rgba(15, 23, 42, 0.22);
+      }
+
+      #bookFormSubmit,
+      #searchSubmit {
+        background: var(--primary);
+        color: #fff;
+        border-color: rgba(31, 111, 235, 0.7);
+      }
+
+      #bookFormSubmit:hover,
+      #searchSubmit:hover {
+        filter: brightness(0.98);
+      }
+
+      #searchBook {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+      }
+
+      #searchBook label {
+        grid-column: 1 / -1;
+      }
+
+      #incompleteBookList,
+      #completeBookList {
+        display: grid;
+        gap: 12px;
+      }
+
+      [data-testid='bookItem'] {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        background: #fff;
+        display: grid;
+        gap: 8px;
+      }
+
+      [data-testid='bookItemTitle'] {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      [data-testid='bookItemAuthor'],
+      [data-testid='bookItemYear'] {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      [data-testid='bookItem'] > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      [data-testid='bookItemIsCompleteButton'] {
+        background: #111827;
+        color: #fff;
+        border-color: rgba(17, 24, 39, 0.6);
+      }
+
+      [data-testid='bookItemDeleteButton'] {
+        background: var(--danger);
+        color: #fff;
+        border-color: rgba(209, 36, 47, 0.65);
+      }
+
+      @media (max-width: 460px) {
+        #searchBook {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    <!-- Impor script kamu di sini -->
+    <!-- Lampirkan `defer` jika pemanggilan dilakukan dalam <head> -->
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Bookshelf App</h1>
+    </header>
+
+    <main>
+      <section>
+        <h2>Tambah Buku Baru</h2>
+        <form id="bookForm" data-testid="bookForm">
+          <div>
+            <label for="bookFormTitle">Judul</label>
+            <input id="bookFormTitle" type="text" required data-testid="bookFormTitleInput" />
+          </div>
+          <div>
+            <label for="bookFormAuthor">Penulis</label>
+            <input id="bookFormAuthor" type="text" required data-testid="bookFormAuthorInput" />
+          </div>
+          <div>
+            <label for="bookFormYear">Tahun</label>
+            <input id="bookFormYear" type="number" required data-testid="bookFormYearInput" />
+          </div>
+          <div>
+            <label for="bookFormIsComplete">Selesai dibaca</label>
+            <input
+              id="bookFormIsComplete"
+              type="checkbox"
+              data-testid="bookFormIsCompleteCheckbox"
+            />
+          </div>
+          <button id="bookFormSubmit" type="submit" data-testid="bookFormSubmitButton">
+            Masukkan Buku ke rak <span>Belum selesai dibaca</span>
+          </button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Cari Buku</h2>
+        <form id="searchBook" data-testid="searchBookForm">
+          <label for="searchBookTitle">Judul</label>
+          <input id="searchBookTitle" type="text" data-testid="searchBookFormTitleInput" />
+          <button id="searchSubmit" type="submit" data-testid="searchBookFormSubmitButton">
+            Cari
+          </button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Belum selesai dibaca</h2>
+
+        <div id="incompleteBookList" data-testid="incompleteBookList">
+          <!-- 
+            Ini adalah struktur HTML untuk masing-masing buku.
+            Pastikan susunan elemen beserta atribut data-testid menyesuaikan seperti contoh ini.
+          -->
+          <div data-bookid="123123123" data-testid="bookItem">
+            <h3 data-testid="bookItemTitle">Judul Buku 1</h3>
+            <p data-testid="bookItemAuthor">Penulis: Penulis Buku 1</p>
+            <p data-testid="bookItemYear">Tahun: 2030</p>
+            <div>
+              <button data-testid="bookItemIsCompleteButton">Selesai dibaca</button>
+              <button data-testid="bookItemDeleteButton">Hapus Buku</button>
+              <button data-testid="bookItemEditButton">Edit Buku</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selesai dibaca</h2>
+
+        <div id="completeBookList" data-testid="completeBookList">
+          <!-- 
+            Ini adalah struktur HTML untuk masing-masing buku.
+            Pastikan susunan elemen beserta atribut data-testid menyesuaikan seperti contoh ini.
+          -->
+          <div data-bookid="456456456" data-testid="bookItem">
+            <h3 data-testid="bookItemTitle">Judul Buku 2</h3>
+            <p data-testid="bookItemAuthor">Penulis: Penulis Buku 2</p>
+            <p data-testid="bookItemYear">Tahun: 2030</p>
+            <div>
+              <button data-testid="bookItemIsCompleteButton">Selesai dibaca</button>
+              <button data-testid="bookItemDeleteButton">Hapus Buku</button>
+              <button data-testid="bookItemEditButton">Edit Buku</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
